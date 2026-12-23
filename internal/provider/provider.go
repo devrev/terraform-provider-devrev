@@ -14,12 +14,15 @@ import (
 	"github.com/hashicorp/terraform-plugin-framework/provider/schema"
 	"github.com/hashicorp/terraform-plugin-framework/resource"
 	"github.com/hashicorp/terraform-plugin-framework/types"
+
+	"github.com/devrev/terraform-provider-devrev/internal/common"
+	"github.com/devrev/terraform-provider-devrev/internal/devrev"
 )
 
 var _ provider.Provider = (*Provider)(nil)
 
 type Provider struct {
-	// The provider version.
+	// The provider's version.
 	version string
 }
 
@@ -102,13 +105,26 @@ func (p *Provider) Configure(ctx context.Context, req provider.ConfigureRequest,
 		return
 	}
 
-	// TODO: Construct the client.
+	// Construct the client.
+	client := common.NewHTTPClient(host, token, p.version)
+	res.DataSourceData = client
+	res.ResourceData = client
 }
 
 func (p *Provider) Resources(ctx context.Context) []func() resource.Resource {
-	return nil
+	return []func() resource.Resource{
+		devrev.NewAIAgentResource,
+		devrev.NewAIAgentVersionResource,
+		devrev.NewWorkflowResource,
+		devrev.NewWorkflowVersionResource,
+	}
 }
 
 func (p *Provider) DataSources(ctx context.Context) []func() datasource.DataSource {
-	return nil
+	return []func() datasource.DataSource{
+		devrev.NewAIAgentDataSource,
+		devrev.NewAIAgentVersionDataSource,
+		devrev.NewWorkflowDataSource,
+		devrev.NewWorkflowVersionDataSource,
+	}
 }
