@@ -23,7 +23,11 @@ terraform {
 
 provider "devrev" {}
 
-resource "devrev_workflow" "example" {}
+resource "devrev_workflow" "example" {
+  title       = "Example Workflow"
+  description = "Workflow that's managed by Terraform."
+  labels      = ["example"]
+}
 ```
 
 ## Reference
