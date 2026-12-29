@@ -114,11 +114,13 @@ func (p *Provider) Configure(ctx context.Context, req provider.ConfigureRequest,
 func (p *Provider) Resources(ctx context.Context) []func() resource.Resource {
 	return []func() resource.Resource{
 		devrev.NewWorkflowResource,
+		devrev.NewWorkflowVersionResource,
 	}
 }
 
 func (p *Provider) DataSources(ctx context.Context) []func() datasource.DataSource {
 	return []func() datasource.DataSource{
 		devrev.NewWorkflowDataSource,
+		devrev.NewWorkflowVersionDataSource,
 	}
 }

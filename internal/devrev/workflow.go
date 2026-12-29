@@ -86,6 +86,7 @@ var workflowSchema = schema.Schema{
 			},
 		},
 	},
+	Description: "The definition of a workflow.",
 }
 
 func NewWorkflowResource() resource.Resource {
