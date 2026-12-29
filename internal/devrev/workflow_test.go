@@ -22,12 +22,30 @@ func TestWorkflowModelRoundTrip(t *testing.T) {
 		{
 			name: "populated",
 			model: workflowModel{
-				ID: new("don:integration:dvrv-us-1:devo/test:workflow/1"),
+				Description:      new("Routes incoming requests"),
+				ID:               new("don:integration:dvrv-us-1:devo/test:workflow/1"),
+				Labels:           []string{"routing", "support"},
+				ServiceAccountID: new("don:identity:dvrv-us-1:devo/test:sysu/1"),
+				SpaceID:          new("don:core:dvrv-us-1:devo/test:space/1"),
+				Tags: []tagWithValueModel{
+					{
+						TagID: new("don:core:dvrv-us-1:devo/test:tag/1"),
+						Value: new("support"),
+					},
+					{
+						TagID: new("don:core:dvrv-us-1:devo/test:tag/2"),
+					},
+				},
+				Tier:              new(int32(2)),
+				Title:             new("Request Router"),
+				WorkflowVersionID: new("don:integration:dvrv-us-1:devo/test:workflow/1:workflow_version/1.1"),
 			},
 		},
 		{
-			name:  "empty",
-			model: workflowModel{},
+			name: "required fields only",
+			model: workflowModel{
+				Title: new("Request Router"),
+			},
 		},
 	}
 	for _, tt := range tests {

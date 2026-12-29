@@ -14,8 +14,7 @@ description: |-
 
 ```terraform
 data "devrev_workflow" "example_workflow" {
-  # Replace this value with the globally unique ID of an existing workflow.
-  id = "don:integration:dvrv-us-1:devo/your-org-id:workflow/example"
+  id = "don:integration:dvrv-us-1:devo/example:workflow/1"
 }
 ```
 
@@ -25,3 +24,22 @@ data "devrev_workflow" "example_workflow" {
 ### Required
 
 - `id` (String) The workflow's globally unique ID.
+
+### Read-Only
+
+- `description` (String) Description of the workflow.
+- `labels` (List of String) List of filterable labels to be associated with each workflow to define the usecases where these might be relevant. These are meant to be open-ended for now and the service will handle the migration and validation for allowed values.
+- `service_account_id` (String) The service account associated with the workflow.
+- `space_id` (String) The space associated with the workflow.
+- `tags` (Attributes List) The tags associated with the workflow. (see [below for nested schema](#nestedatt--tags))
+- `tier` (Number) Tier of the workflow indicating its importance level. Tier 1 represents the most important user-facing workflows, tier 2 represents moderately important workflows, and tier 3 represents less critical workflows.
+- `title` (String) Title of the workflow.
+- `workflow_version_id` (String) ID of the workflow version associated to the workflow.
+
+<a id="nestedatt--tags"></a>
+### Nested Schema for `tags`
+
+Read-Only:
+
+- `tag_id` (String) The associated tag.
+- `value` (String) The value for the object's association with the tag. If specified, the value must be one that's specified in the tag's allowed values.
