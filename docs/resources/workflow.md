@@ -3,12 +3,12 @@
 page_title: "devrev_workflow Resource - devrev"
 subcategory: ""
 description: |-
-  
+  The definition of a workflow.
 ---
 
 # devrev_workflow (Resource)
 
-
+The definition of a workflow.
 
 ## Example Usage
 

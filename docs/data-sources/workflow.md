@@ -3,12 +3,12 @@
 page_title: "devrev_workflow Data Source - devrev"
 subcategory: ""
 description: |-
-  
+  The definition of a workflow.
 ---
 
 # devrev_workflow (Data Source)
 
-
+The definition of a workflow.
 
 ## Example Usage
 
