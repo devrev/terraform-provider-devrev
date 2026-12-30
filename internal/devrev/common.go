@@ -65,7 +65,7 @@ type impersonationScopeEntryModel struct {
 type operationIOPortFieldsSchemaModel struct {
 	CompositeSchemas        []compositeSchemaModel               `tfsdk:"composite_schemas" json:"composite_schemas,omitzero"`
 	Conditions              []customSchemaFragmentConditionModel `tfsdk:"conditions" json:"conditions,omitzero"`
-	FieldDescriptors        []string                             `tfsdk:"field_descriptors" json:"field_descriptors,omitzero"`
+	FieldDescriptors        []schemaFieldDescriptorModel         `tfsdk:"field_descriptors" json:"field_descriptors,omitzero"`
 	InvalidateOnFieldUpdate []string                             `tfsdk:"invalidate_on_field_update" json:"invalidate_on_field_update,omitzero"`
 	Type                    *string                              `tfsdk:"type" json:"type,omitzero"`
 }
@@ -85,8 +85,8 @@ type scopeEntryModel struct {
 }
 
 type scopeVariableDefinitionModel struct {
-	CompositeSchemas []compositeSchemaModel `tfsdk:"composite_schemas" json:"composite_schemas,omitzero"`
-	FieldDescriptor  *string                `tfsdk:"field_descriptor" json:"field_descriptor,omitzero"`
+	CompositeSchemas []compositeSchemaModel      `tfsdk:"composite_schemas" json:"composite_schemas,omitzero"`
+	FieldDescriptor  *schemaFieldDescriptorModel `tfsdk:"field_descriptor" json:"field_descriptor,omitzero"`
 }
 
 type snapInNameReferenceMappingModel struct {
@@ -293,10 +293,12 @@ var (
 				},
 				Optional: true,
 			},
-			"field_descriptors": schema.ListAttribute{
+			"field_descriptors": schema.ListNestedAttribute{
 				Description: "Schema used to describe fields using field descriptors.",
-				ElementType: jsontypes.NormalizedType{},
-				Optional:    true,
+				NestedObject: schema.NestedAttributeObject{
+					Attributes: schemaFieldDescriptorSchema.Attributes,
+				},
+				Optional: true,
 			},
 			"invalidate_on_field_update": schema.ListAttribute{
 				Description: "List of field names that, whose value when changed, invalidate this schema.",
@@ -370,8 +372,8 @@ var (
 				},
 				Optional: true,
 			},
-			"field_descriptor": schema.StringAttribute{
-				CustomType:  jsontypes.NormalizedType{},
+			"field_descriptor": schema.SingleNestedAttribute{
+				Attributes:  schemaFieldDescriptorSchema.Attributes,
 				Description: "Field descriptor used to describe the variable.",
 				Optional:    true,
 			},

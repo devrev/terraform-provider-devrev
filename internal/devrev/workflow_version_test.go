@@ -51,6 +51,35 @@ func TestWorkflowVersionModelRoundTrip(t *testing.T) {
 							{
 								Name: new("success"),
 								Type: new("default"),
+								ScopeVariables: []scopeVariableDefinitionModel{
+									{
+										FieldDescriptor: &schemaFieldDescriptorModel{
+											Bool: &schemaBoolFieldDescriptorModel{
+												schemaFieldDescriptorCommonModel: schemaFieldDescriptorCommonModel{
+													Name: new("delivered"),
+												},
+												DefaultValue: new(false),
+											},
+										},
+									},
+									{},
+								},
+								Schema: &operationIOPortFieldsSchemaModel{
+									Type: new("field_descriptor"),
+									FieldDescriptors: []schemaFieldDescriptorModel{
+										{
+											Array: &schemaFieldDescriptorArrayTypeModel{
+												MinItems: new(int64(1)),
+												Bool: &schemaBoolListFieldDescriptorModel{
+													schemaFieldDescriptorCommonModel: schemaFieldDescriptorCommonModel{
+														Name: new("delivery_results"),
+													},
+													DefaultValue: []bool{false},
+												},
+											},
+										},
+									},
+								},
 							},
 						},
 						NextSteps: []workflowNextStepInfoModel{
@@ -82,6 +111,20 @@ func TestWorkflowVersionModelRoundTrip(t *testing.T) {
 							{
 								Name: new("input"),
 								Type: new("default"),
+								Schema: &operationIOPortFieldsSchemaModel{
+									Type: new("field_descriptor"),
+									FieldDescriptors: []schemaFieldDescriptorModel{
+										{
+											Text: &schemaTextFieldDescriptorModel{
+												schemaFieldDescriptorCommonModel: schemaFieldDescriptorCommonModel{
+													Name:       new("message"),
+													IsRequired: new(true),
+												},
+												DefaultValue: new("Request routed to support"),
+											},
+										},
+									},
+								},
 							},
 						},
 					},
