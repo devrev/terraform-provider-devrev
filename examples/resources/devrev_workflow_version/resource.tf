@@ -21,6 +21,24 @@ resource "devrev_workflow_version" "example_workflow_version" {
         namespace = var.operation_namespace
         slug      = var.operation_slug
       }
+
+      input_ports = [
+        {
+          name = "input"
+          type = "default"
+          schema = {
+            type = "field_descriptor"
+            field_descriptors = [
+              {
+                text = {
+                  name          = "message"
+                  default_value = "A request needs support."
+                }
+              },
+            ]
+          }
+        },
+      ]
     },
   ]
 }
